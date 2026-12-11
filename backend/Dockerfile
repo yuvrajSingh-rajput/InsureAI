@@ -1,13 +1,12 @@
-# Stage 1: Build Spring Boot JAR with Java 21
-FROM eclipse-temurin:21-jdk-alpine AS build
+# Stage 1: Build Spring Boot JAR with Maven & Java 21
+FROM maven:3.9.9-eclipse-temurin-21-alpine AS build
 WORKDIR /app
 
-COPY .mvn/ .mvn
-COPY mvnw pom.xml ./
-RUN sed -i 's/\r$//' mvnw && chmod +x mvnw && ./mvnw dependency:go-offline -B
+COPY pom.xml ./
+RUN mvn dependency:go-offline -B
 
 COPY src ./src
-RUN ./mvnw clean package -DskipTests -B
+RUN mvn clean package -DskipTests -B
 
 # Stage 2: Lightweight JRE 21 Runtime
 FROM eclipse-temurin:21-jre-alpine
