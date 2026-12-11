@@ -1,0 +1,7 @@
+#!/bin/sh
+MAVEN_BIN="$HOME/.m2/wrapper/dists/apache-maven-3.9.9-bin/33b4b2b4/apache-maven-3.9.9/bin/mvn"
+if [ -f "$MAVEN_BIN" ]; then
+    "$MAVEN_BIN" "$@"
+else
+    mvn "$@"
+fi

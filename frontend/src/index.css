@@ -1,0 +1,392 @@
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/plus-jakarta-sans/800.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary: 196 82% 26%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 215 25% 95%;
+    --secondary-foreground: 222 47% 15%;
+    --muted: 215 25% 94%;
+    --muted-foreground: 215 16% 45%;
+    --accent: 210 40% 94%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 90%;
+    --input: 214 32% 90%;
+    --ring: 196 82% 26%;
+    --radius: 0.875rem;
+
+    /* Subtle custom scrollbar tokens (Light mode) */
+    --scrollbar-size: 8px;
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: rgba(100, 116, 139, 0.35);
+    --scrollbar-thumb-hover: rgba(13, 148, 136, 0.6);
+    --scrollbar-thumb-active: rgb(13, 148, 136);
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --scrollbar-size: 10px;
+    }
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: 216 25% 8%;
+    --foreground: 216 24% 92%;
+    --card: 215 21% 11%;
+    --card-foreground: 216 24% 92%;
+    --primary: 172 59% 45%;
+    --primary-foreground: 170 65% 8%;
+    --secondary: 214 22% 14%;
+    --secondary-foreground: 214 16% 66%;
+    --muted: 214 22% 14%;
+    --muted-foreground: 214 13% 54%;
+    --accent: 235 79% 75%;
+    --accent-foreground: 216 24% 92%;
+    --destructive: 0 80% 71%;
+    --destructive-foreground: 0 50% 10%;
+    --border: 215 15% 15%;
+    --input: 215 17% 17%;
+    --ring: 172 59% 45%;
+
+    /* Refined custom scrollbar tokens (Dark mode: white at ~20%, hover ~32%) */
+    --scrollbar-size: 8px;
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: rgba(255, 255, 255, 0.2);
+    --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
+    --scrollbar-thumb-active: #2FB5A3;
+  }
+
+  @media (min-width: 1024px) {
+    .dark {
+      --scrollbar-size: 10px;
+    }
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Custom Cross-Browser Scrollbar Styles
+   ========================================================================== */
+
+/* Firefox: standard scrollbar-width & scrollbar-color (only where ::-webkit-scrollbar is unsupported) */
+@supports not selector(::-webkit-scrollbar) {
+
+  *,
+  *::before,
+  *::after {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+
+/* WebKit & Chromium (Chrome, Edge, Safari, Opera) */
+*::-webkit-scrollbar,
+::-webkit-scrollbar {
+  width: var(--scrollbar-size, 8px);
+  height: var(--scrollbar-size, 8px);
+}
+
+*::-webkit-scrollbar-track,
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 0.2s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-thumb:active,
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-active);
+}
+
+*::-webkit-scrollbar-corner,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.scrollbar-gutter-stable {
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.011em;
+}
+
+::selection {
+  background-color: rgba(47, 181, 163, 0.25);
+  color: inherit;
+}
+
+.dark ::selection {
+  background-color: rgba(47, 181, 163, 0.35);
+  color: #ffffff;
+}
+
+/* Smooth theme cross-fade without layout shift */
+html:not(.no-motion) body,
+html:not(.no-motion) header,
+html:not(.no-motion) aside,
+html:not(.no-motion) main {
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Disable CSS keyframes globally when ENABLE_ANIMATIONS is false */
+html.no-motion *,
+html.no-motion *::before,
+html.no-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Pause decorative infinite CSS loops when browser tab is hidden */
+html.tab-hidden *,
+html.tab-hidden *::before,
+html.tab-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glass-panel {
+  background: rgba(22, 27, 34, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Radiant borders & glow */
+.gradient-border {
+  position: relative;
+  border-radius: var(--radius);
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.4), rgba(99, 102, 241, 0.4));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.dark .gradient-border::before {
+  background: linear-gradient(135deg, rgba(47, 181, 163, 0.22), rgba(142, 150, 240, 0.22));
+}
+
+/* Dark mode autofill normalization to prevent harsh yellow/white browser styles */
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark textarea:-webkit-autofill,
+.dark select:-webkit-autofill {
+  -webkit-text-fill-color: #E6EAF0;
+  -webkit-box-shadow: 0 0 0px 1000px #161B22 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ==========================================================================
+   Brand Panel Animations & Responsive Hero Image
+   ========================================================================== */
+
+@keyframes card-gentle-float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-card-float {
+    animation: card-gentle-float 7s ease-in-out infinite;
+  }
+
+  .animate-aurora-1 {
+    animation: aurora-drift-1 16s ease-in-out infinite;
+  }
+
+  .animate-aurora-2 {
+    animation: aurora-drift-2 20s ease-in-out infinite;
+  }
+
+  .animate-float-gentle {
+    animation: card-gentle-float 4.5s ease-in-out infinite;
+  }
+
+  .animate-shimmer-badge {
+    background-size: 200% 100%;
+    animation: badge-shimmer 4.5s linear infinite;
+  }
+
+  .skeleton-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    animation: shimmer-slide 1.5s infinite;
+  }
+
+  .dark .skeleton-shimmer::after {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  }
+
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%) skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-shine:hover::after {
+    transform: translateX(120%) skewX(-20deg);
+  }
+}
+
+@keyframes aurora-drift-1 {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(24px, -14px, 0) scale(1.08);
+  }
+}
+
+@keyframes aurora-drift-2 {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-20px, 16px, 0) scale(1.06);
+  }
+}
+
+@keyframes badge-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes shimmer-slide {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Visual Richness Utilities: Subtle dot grid and fine noise grain */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(13, 148, 136, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .bg-dot-grid {
+  background-image: radial-gradient(rgba(47, 181, 163, 0.16) 1px, transparent 1px);
+}
+
+.bg-noise-subtle {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.hero-image-responsive {
+  height: clamp(130px, 21dvh, 200px);
+  width: auto;
+}
+
+@media (min-height: 850px) {
+  .hero-image-responsive {
+    height: clamp(170px, 26dvh, 260px);
+  }
+}
+
+@media (max-height: 680px) {
+  .hero-image-responsive {
+    height: clamp(110px, 18dvh, 150px);
+  }
+}

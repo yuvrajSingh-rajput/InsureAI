@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: insureai-backend
+  profiles:
+    active: dev
+  config:
+    import:
+      - "optional:file:../.env[.properties]"
+      - "optional:file:.env[.properties]"
+
+server:
+  port: 8080
+  shutdown: graceful
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+---
+# ==============================================================================
+# Profile: dev (Google Gemini via Spring AI OpenAI-compatible endpoint)
+# ==============================================================================
+spring:
+  config:
+    activate:
+      on-profile: dev
+  ai:
+    openai:
+      chat:
+        enabled: true
+        options:
+          model: ${GEMINI_MODEL:gemini-3.1-flash-lite}
+          temperature: 0.2
+      embedding:
+        enabled: false
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}
+      api-key: ${GEMINI_API_KEY:dummy-gemini-key}
+
+ai:
+  active-model: ${GEMINI_MODEL:gemini-3.1-flash-lite}
+
+---
+# ==============================================================================
+# Profile: prod (Google Gemini via Spring AI OpenAI-compatible endpoint)
+# ==============================================================================
+spring:
+  config:
+    activate:
+      on-profile: prod
+  ai:
+    openai:
+      chat:
+        enabled: ${OPENAI_CHAT_ENABLED:true}
+        options:
+          model: ${GEMINI_MODEL:gemini-3.1-flash-lite}
+          temperature: 0.2
+      embedding:
+        enabled: false
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}
+      api-key: ${GEMINI_API_KEY:dummy-gemini-key}
+
+ai:
+  active-model: ${AI_ACTIVE_MODEL:${GEMINI_MODEL:gemini-3.1-flash-lite}}

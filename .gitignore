@@ -1,0 +1,51 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+.neon
+
+# Logs, Archives & OS Files
+*.log
+*.tmp
+*.bak
+*.zip
+.DS_Store
+Thumbs.db
+
+# IDE & Editor Settings
+.idea/
+.vscode/
+*.iml
+
+# Backend (Maven / Java)
+backend/target/
+*.class
+*.pyc
+__pycache__/
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/screenshots/
+frontend/scripts/
+
+# Local Root Neon Tooling (keep frontend/package.json tracked)
+/node_modules/
+/package.json
+/package-lock.json
+/neon.ts
+
+# AI Agent Scaffolding, Prompts & Docs
+.agent/
+_bmad/
+_bmad-output/
+AGENTS.md
+docs/
+
+# Local Verification Scripts & Test Outputs
+scripts/
+*_results.json
+*audit_runner.py
+bench_speed.py
+test_live_rec.py
+test_ai_recommendations.py
